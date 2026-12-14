@@ -31,6 +31,39 @@ Thiết kế bằng SolidWorks; bảng DH đã được kiểm chứng với CAD
 
 Trong đó c_i = cos θ_i, s_i = sin θ_i và c23 = cos(θ2 + θ3). Ma trận quay ⁰R₅ = Rz(q1)·Ry(90°)·Rz(q4), tức tay gắp luôn nằm ngang.
 
+## Vị trí TCP theo góc khớp q
+
+Đặt e2 = q2 + 49.770° (góc nâng cánh tay trên) và e3 = q3 − 45.5121° (góc cẳng tay). Khi đó:
+
+```
+r = a2·cos(e2) + a3·cos(e3) + d5(g)
+x = r·cos(q1) − d2·sin(q1)
+y = r·sin(q1) + d2·cos(q1)
+z = d1 + a2·sin(e2) + a3·sin(e3)
+```
+
+Kết quả này trùng với cột 4 của ⁰T₅.
+
+## Jacobian tổng quát (dùng cho mọi tư thế)
+
+```
+J =
+  -(r·s1 + d2·c1)   a2·s2·c1   a3·s23·c1   0
+  r·c1 - d2·s1      a2·s2·s1   a3·s23·s1   0
+  0                 a2·c2      a3·c23      0
+  0                 0          0           c1
+  0                 0          0           s1
+  1                 0          0           0
+```
+
+- **r** = a2·c2 + a3·c23 + d5; các ký hiệu c_i, s_i, c23, s23 giống trong ⁰T₅.
+- **[v; ω] = J · dq**, trong đó:
+  - v là tốc độ TCP (mm/s),
+  - ω là tốc độ xoay của tay gắp (rad/s),
+  - dq = [dq1 dq2 dq3 dq4] là tốc độ 4 servo (rad/s).
+- **Cột 1..4** ứng với servo đế, vai, khuỷu, cổ tay. **Hàng 1–3** là v, **hàng 4–6** là ω.
+- **Tính ngược tốc độ servo:** muốn TCP chạy với tốc độ v cho trước thì dq = Jt⁻¹·[v; dq4]. Jt là Jacobian nhiệm vụ 4×4, gồm 3 hàng v của J và thêm hàng [0 0 0 1].
+
 ## Các file
 
 | File | Chức năng |
