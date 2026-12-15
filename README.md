@@ -107,6 +107,9 @@ T(1:3,4)                                       % -> [257.264; 96.297; 105.357] m
 - **IK:** vòng FK → IK → FK trên 5000 tư thế ngẫu nhiên cho sai lệch 3e-13 mm.
 - **Jacobian:** so với sai phân hữu hạn, sai lệch 5e-8.
 
+## Video demo
+https://github.com/user-attachments/assets/92a39613-e9b0-4b17-9692-4bc97cc99460
+
 ## Tài liệu tham khảo
 
 - M. W. Spong, S. Hutchinson, M. Vidyasagar, *Robot Modeling and Control*.
