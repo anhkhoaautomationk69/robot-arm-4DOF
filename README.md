@@ -1,4 +1,4 @@
-# Robot Arm 4 DOF – Động học (MATLAB)
+# Robot Arm 4 DOF – Động học (MATLAB + STM32)
 
 Bộ thuật toán động học cho cánh tay robot 4 bậc tự do có tay gắp. Robot dùng servo MG995, cẳng tay được giữ nằm ngang nhờ cơ cấu hình bình hành.
 Thiết kế bằng SolidWorks; bảng DH đã được kiểm chứng với CAD và với mô phỏng Simscape Multibody.
@@ -76,6 +76,18 @@ J =
 
 `robot_arm_ik` gọi `robot_arm_fk_fast` và `robot_arm_q_ok`; `robot_arm_jacobian` gọi `robot_arm_dh`. Vì vậy cần để cả 5 file chung một thư mục.
 
+## Firmware STM32 (robot thật)
+
+Các thuật toán trên được port sang C để chạy trên **STM32F411CEU6 BlackPill** (STM32CubeIDE). Firmware điều khiển 5 servo MG996R bằng PWM 50 Hz, nội suy quintic, và nhận lệnh pick and place từ camera qua USB.
+
+| Thư mục | Nội dung |
+|---|---|
+| `stm32 & vision` | `robot_arm_stm32`: code động học chính bằng C, `robot_kin.c/.h` (FK, IK atan2, kiểm tra giới hạn), tương ứng `robot_arm_fk_fast`, `robot_arm_ik`, `robot_arm_q_ok`. `vision`: nhận diện khối màu bằng webcam (Python OpenCV), gửi tọa độ cho STM32 |
+| `stm32 cubeide` | Project STM32CubeIDE đầy đủ và file `.bin` để nạp thẳng |
+| `wiring diagram` | Sơ đồ mạch STM32 và sơ đồ khối PC – camera – STM32 |
+
+IK bản C trùng `robot_arm_ik.m` trên 2000 điểm (sai số 0.00003°). Quỹ đạo pick and place trên STM32 trùng mô phỏng MATLAB tới 0.00007°.
+
 ## Cách dùng
 
 ```matlab
@@ -106,9 +118,6 @@ T(1:3,4)                                       % -> [257.264; 96.297; 105.357] m
 - **FK so với CAD SolidWorks:** sai lệch 0.004 mm; so với mô phỏng Simscape: ≤ 0.005 mm.
 - **IK:** vòng FK → IK → FK trên 5000 tư thế ngẫu nhiên cho sai lệch 3e-13 mm.
 - **Jacobian:** so với sai phân hữu hạn, sai lệch 5e-8.
-
-## Video demo
-https://github.com/user-attachments/assets/92a39613-e9b0-4b17-9692-4bc97cc99460
 
 ## Tài liệu tham khảo
 
